@@ -1,0 +1,30 @@
+{
+  "name": "majiang-online",
+  "version": "0.1.0",
+  "description": "四人麻将联机对战服务（规则无关：路桥 / 温岭及后续同构引擎）",
+  "private": true,
+  "main": "lib/index.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "start:port": "node --disable-warning=ExperimentalWarning server.js --port",
+    "sim": "node dev/simulate.js",
+    "sim:100": "node dev/simulate.js 100",
+    "test": "npm run test:unit && npm run test:net",
+    "test:unit": "node --disable-warning=ExperimentalWarning dev/identity-check.js && node --disable-warning=ExperimentalWarning dev/timeout-check.js && node --disable-warning=ExperimentalWarning dev/room-check.js",
+    "test:net": "node --disable-warning=ExperimentalWarning dev/server-check.js && node --disable-warning=ExperimentalWarning dev/client-check.js",
+    "test:all": "npm test && node dev/simulate.js 30"
+  },
+  "keywords": [
+    "mahjong",
+    "online",
+    "socket.io"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4",
+    "jsdom": "^31.0.1"
+  }
+}
