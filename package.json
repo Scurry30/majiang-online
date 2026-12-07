@@ -11,7 +11,7 @@
     "sim:100": "node dev/simulate.js 100",
     "test": "npm run test:unit && npm run test:net",
     "test:unit": "node --disable-warning=ExperimentalWarning dev/identity-check.js && node --disable-warning=ExperimentalWarning dev/timeout-check.js && node --disable-warning=ExperimentalWarning dev/room-check.js",
-    "test:net": "node --disable-warning=ExperimentalWarning dev/server-check.js && node --disable-warning=ExperimentalWarning dev/client-check.js",
+    "test:net": "node --disable-warning=ExperimentalWarning dev/server-check.js && node --disable-warning=ExperimentalWarning dev/claim-check.js && node --disable-warning=ExperimentalWarning dev/client-check.js",
     "test:all": "npm test && node dev/simulate.js 30"
   },
   "keywords": [

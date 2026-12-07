@@ -83,6 +83,7 @@ const io = new Server(http_server, { cors: { origin: '*' } });
 /* ---------- 房间表 ---------- */
 
 const rooms = new Map();            // code -> Room
+const claim_fails = new Map();      // ip -> { n, until }，恢复码试错计数
 const user_sockets = new Map();     // uid -> socket.id
 
 function lan_ips() {
@@ -189,9 +190,32 @@ io.on('connection', (socket) => {
         }
     });
 
+    /* 恢复码认领。两个防护：
+       - 同一 IP 连错 5 次锁 10 分钟（6 位码可以逐个试，不限流等于没锁）；
+       - 已在房间内拒绝，否则换掉 uid 会留下一个无人认领的座位。 */
     socket.on('claim', (p, ack) => {
+        const ip  = socket.handshake.address || 'unknown';
+        const now = Date.now();
+        const st  = claim_fails.get(ip) || { n: 0, until: 0 };
+
+        if (st.until > now) {
+            const min = Math.ceil((st.until - now) / 60000);
+            return ack && ack({ ok: false, code: 'TOO_MANY', message: `试错次数太多，请 ${min} 分钟后再试` });
+        }
+        if (socket.data.room_code) {
+            return ack && ack({ ok: false, code: 'IN_ROOM', message: '请先退出房间，再切换到原身份' });
+        }
+
         const hit = store.claim(p && p.code);
-        if (!hit) return ack && ack({ ok: false, code: 'BAD_CODE', message: '恢复码不对' });
+        if (!hit) {
+            st.n += 1;
+            if (st.n >= 5) { st.n = 0; st.until = now + 10 * 60 * 1000; }
+            claim_fails.set(ip, st);
+            if (claim_fails.size > 500) claim_fails.clear();
+            return ack && ack({ ok: false, code: 'BAD_CODE', message: '恢复码不对' });
+        }
+
+        claim_fails.delete(ip);
         const player = store.get_player(hit.uid);
         ack && ack({ ok: true, uid: player.uid, nick: player.nick });
     });

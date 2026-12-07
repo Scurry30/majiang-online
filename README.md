@@ -56,7 +56,7 @@ http://localhost:3000/?uid=d
 
 ```bash
 npm run test:unit   # 身份 / 超时 / 房间，纯逻辑，不起服务
-npm run test:net    # socket 集成 + jsdom 真点真渲染
+npm run test:net    # socket 集成 + 恢复码防护 + jsdom 真点真渲染
 npm run test:all    # 以上 + 30 局模拟
 ```
 
@@ -66,6 +66,7 @@ npm run test:all    # 以上 + 30 局模拟
 | `dev/timeout-check.js` | 时限可配、超时兜底、不限时档与脱困 |
 | `dev/room-check.js` | 入座、观战、四局循环、中途离开转托管、落库回放 |
 | `dev/server-check.js` | 真 socket 建房加入、座位视图零手牌泄露、多标签互踢 |
+| `dev/claim-check.js` | 房间内认领被拒、连错 5 次锁定、重连不能绕过 |
 | `dev/client-check.js` | jsdom 四窗口完整打完一局并渲染结算 |
 | `dev/simulate.js` | N 局内存模拟，统计和牌/流局与结算守恒 |
 
