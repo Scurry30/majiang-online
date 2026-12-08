@@ -243,6 +243,21 @@ io.on('connection', (socket) => {
 
     socket.on('answer', act((room, uid, p) => room.answer(uid, p.askId, p.value)));
 
+    /* 战绩与回放：回放要跑引擎，是异步的，不能走 act() */
+    socket.on('history', act((room, uid) => room.history(uid)));
+
+    socket.on('record', async (p, ack) => {
+        const room = room_of(socket);
+        const uid  = socket.data.uid;
+        if (!room || !uid) return ack && ack({ ok: false, code: 'NOT_IN_ROOM', message: '还没进房间' });
+        try {
+            const r = await room.record_view(uid, p && p.id);
+            ack && ack(r);
+        } catch (e) {
+            ack && ack({ ok: false, code: 'REPLAY_FAIL', message: '这局牌谱无法回放：' + e.message });
+        }
+    });
+
     socket.on('leave', (p, ack) => {
         const room = room_of(socket);
         if (room && socket.data.uid) {

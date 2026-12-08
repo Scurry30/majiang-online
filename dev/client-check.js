@@ -176,14 +176,79 @@ function is_result(win) {
     assert(/\+\d+/.test(rank) && /-\d+/.test(rank), '结算页同时出现 + 与 − 号（不只靠颜色区分）');
     assert(/总分/.test(rank), '结算页显示累计总分');
 
+    /* ---------- 战绩与回放 ---------- */
+    console.log('\n\x1b[1mE. 战绩与牌谱回放\x1b[0m');
+
+    a.document.getElementById('ol-history-btn2').click();
+    const hist_on = await wait_for(() => a.document.getElementById('ol-history').classList.contains('on'), 6000, '打开战绩页');
+    if (hist_on) {
+        const rows = a.document.querySelectorAll('#ol-hist-stats .rank').length;
+        assert(rows === 5, `战绩表是表头 + 4 人（${rows} 行）`);
+
+        const recs = a.document.querySelectorAll('#ol-hist-list .rank.rec').length;
+        assert(recs >= 1, `我的牌谱列表有 ${recs} 条`);
+
+        a.document.querySelector('#ol-hist-list .rank.rec').click();
+        const rp_on = await wait_for(() => a.document.getElementById('ol-replay').classList.contains('on'), 10000, '打开回放');
+        if (rp_on) {
+            const step = a.document.getElementById('ol-rp-step').textContent;
+            const total = Number((step.match(/\/\s*(\d+)/) || [])[1] || 0);
+            assert(total > 20, `回放共 ${total} 帧`);
+
+            assert(a.document.querySelectorAll('#ol-rp-board .pl').length === 4, '回放牌桌画出四家');
+            assert(a.document.querySelectorAll('#ol-rp-hand img.pai').length >= 13, '回放里自己的手牌可见');
+
+            a.document.getElementById('ol-rp-next').click();
+            await sleep(80);
+            assert(/第 2 \//.test(a.document.getElementById('ol-rp-step').textContent), '点「下一步」走到第 2 帧');
+
+            a.document.getElementById('ol-rp-close').click();
+            await sleep(100);
+            assert(is_result(a), '关闭回放回到结算页');
+        }
+    }
+
     /* ---------- 再来一局 ---------- */
-    console.log('\n\x1b[1mE. 再来一局\x1b[0m');
+    console.log('\n\x1b[1mF. 再来一局\x1b[0m');
 
     assert(a.document.getElementById('ol-next').style.display !== 'none', '房主看到「再来一局」');
     a.document.getElementById('ol-next').click();
 
     const again = await wait_for(() => is_playing(a), 8000, '第二局开始');
     assert(again, '点「再来一局」后直接开局，其他人无需重新准备');
+
+    /* ---------- 进度环 / 预告 / 自动角标 ---------- */
+    console.log('\n\x1b[1mG. 进度环 / 3 秒预告 / 自动角标\x1b[0m');
+
+    const all_w = [a, ...others];
+
+    /* 找一个轮到出牌、且我们不替它点的窗口：让它自然走到超时 */
+    let holder = null;
+    const t_hold = Date.now();
+    while (Date.now() - t_hold < 8000) {
+        holder = all_w.find(w => w.document.getElementById('ol-play'));
+        if (holder) break;
+        await sleep(50);
+    }
+    assert(!!holder, '有人轮到出牌');
+
+    if (holder) {
+        await sleep(400);
+        const watcher = all_w.find(w => w !== holder && is_playing(w));
+        const rings = watcher ? watcher.document.querySelectorAll('.ring.on').length : 0;
+        assert(rings >= 1, `其他窗口看到进度环 ${rings} 个`);
+
+        const hinted = await wait_for(
+            () => /自动打出/.test(holder.document.getElementById('ol-autohint').textContent),
+            26000, '3 秒预告');
+        assert(hinted, '剩 3 秒时提示「3 秒后自动打出」');
+        assert(!!holder.document.querySelector('.timer.low'), '最后 5 秒倒计时变红');
+
+        const marked = await wait_for(
+            () => watcher && watcher.document.querySelectorAll('#ol-board .pai-wrap .auto').length > 0,
+            8000, '自动角标');
+        assert(marked, '超时打出的牌带「自」角标');
+    }
 
     for (const w of all) w.close();
     io.close();

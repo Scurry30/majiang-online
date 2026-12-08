@@ -21,6 +21,9 @@ function mk_host(rs, timeouts, on_ask) {
         seed: 20261207,
         dealer: 0,
         timeouts,
+        /* 这一套只验「时限可配」，首巡加时会叠加 5 秒，故关掉；
+           首巡加时本身由 history-check 单独断言 */
+        first_turn_bonus: 0,
         link: { push() {}, ask(seat, req) { on_ask && on_ask(seat, req); } },
     });
 }
