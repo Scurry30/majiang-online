@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>副露 / 牌河 展示方案效果图</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 20px 40px;
+    background: #0c2b1d; color: #e8f3ec;
+    font: 14px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+  h1 { font-size: 18px; font-weight: 500; margin: 0 0 4px; }
+  .sub { color: #9fc3b1; font-size: 13px; margin-bottom: 24px; }
+  .opt { margin-bottom: 28px; }
+  .opt h2 { font-size: 15px; font-weight: 500; margin: 0 0 2px; }
+  .opt .note { color: #9fc3b1; font-size: 12.5px; margin-bottom: 10px; }
+  .row { display: flex; gap: 18px; align-items: flex-start; }
+  .col-label { color: #7fae95; font-size: 11.5px; margin-bottom: 6px; }
+
+  .pl {
+    background: rgba(0,0,0,.12); border-radius: 10px; padding: 6px;
+    font-size: 11px; color: #e8f3ec;
+  }
+  .pl.narrow { width: 84px; }
+  .pl.wide { width: 190px; }
+  .nm { display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+  .nm .cnt { color: #a8cbb9; white-space: nowrap; }
+  .fu, .he { display: flex; flex-wrap: wrap; }
+  .he { gap: 2px; margin-top: 6px; min-height: 26px; }
+  img.pai { display: inline-block; width: 20px; height: 28px; border-radius: 3px; background: #fff; vertical-align: middle; }
+  .he img.pai { width: 16px; height: 22px; }
+  .he img.pai.last { box-shadow: 0 0 0 2px #6fd3a4; }
+
+  /* A：底色分区 —— 副露一块淡底，牌河干净 */
+  .a .fu {
+    gap: 8px; margin-top: 5px; padding: 3px 4px;
+    background: rgba(224,176,106,.16); border-radius: 6px;
+    box-shadow: inset 0 0 0 1px rgba(224,176,106,.22);
+  }
+  .a .fu-set { display: inline-flex; }
+
+  /* B：不靠颜色 —— 分隔线 + 每组脚下一条短线 */
+  .b .fu { gap: 8px; margin-top: 5px; padding-bottom: 5px; border-bottom: 1px solid rgba(255,255,255,.22); }
+  .b .fu-set { display: inline-flex; padding-bottom: 2px; border-bottom: 2px solid rgba(111,211,164,.6); }
+
+  /* C：动作标签 —— 每组前面挂「碰」「吃」，牌河加格位底 */
+  .c .fu { gap: 8px; margin-top: 5px; }
+  .c .fu-set { display: inline-flex; align-items: stretch; }
+  .c .fu-set i {
+    font-style: normal; font-size: 10px; line-height: 1;
+    display: flex; align-items: center; padding: 0 3px;
+    background: rgba(0,0,0,.45); color: #e0b06a;
+    border-radius: 3px 0 0 3px;
+  }
+  .c .fu-set img.pai { width: 16px; height: 28px; border-radius: 0; }
+  .c .fu-set img.pai:last-child { border-radius: 0 3px 3px 0; }
+  .c .he img.pai { background: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+  .c .he { gap: 3px; }
+  .c .he::after { content: ''; }
+
+  .legend { margin-top: 6px; color: #7fae95; font-size: 11.5px; }
+</style>
+</head>
+<body>
+
+<h1>副露 / 牌河 怎么分清楚</h1>
+<div class="sub">同一份数据（碰 東東東 + 吃 伍陸柒，已打出 10 张），三种展示。左窄 84px 是上下家，右宽 190px 是你自己。</div>
+
+<div class="opt a">
+  <h2>A · 底色分区</h2>
+  <div class="note">副露整块铺淡琥珀底 + 组间 8px，牌河保持无底。靠"有没有底色"区分，跟宽度无关，窄格也成立。</div>
+  <div class="row">
+    <div>
+      <div class="col-label">上下家 84px</div>
+      <div class="pl narrow">
+        <div class="nm"><span>老王</span><span class="cnt">13 张</span></div>
+        <div class="fu">
+          <span class="fu-set"><img class="pai" src="../../Majiang/dist/img/z1.gif"><img class="pai" src="../../Majiang/dist/img/z1.gif"><img class="pai" src="../../Majiang/dist/img/z1.gif"></span>
+          <span class="fu-set"><img class="pai" src="../../Majiang/dist/img/m5.gif"><img class="pai" src="../../Majiang/dist/img/m6.gif"><img class="pai" src="../../Majiang/dist/img/m7.gif"></span>
+        </div>
+        <div class="he">
+          <img class="pai" src="../../Majiang/dist/img/p1.gif"><img class="pai" src="../../Majiang/dist/img/p2.gif"><img class="pai" src="../../Majiang/dist/img/p3.gif"><img class="pai" src="../../Majiang/dist/img/p4.gif">
+          <img class="pai" src="../../Majiang/dist/img/s1.gif"><img class="pai" src="../../Majiang/dist/img/s2.gif"><img class="pai" src="../../Majiang/dist/img/s3.gif"><img class="pai" src="../../Majiang/dist/img/s9.gif">
+          <img class="pai" src="../../Majiang/dist/img/m1.gif"><img class="pai last" src="../../Majiang/dist/img/m9.gif">
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="col-label">自己 190px</div>
+      <div class="pl wide">
+        <div class="nm"><span>房主阿梁</span><span class="cnt">14 张</span></div>
+        <div class="fu">
+          <span class="fu-set"><img class="pai" src="../../Majiang/dist/img/z1.gif"><img class="pai" src="../../Majiang/dist/img/z1.gif"><img class="pai" src="../../Majiang/dist/img/z1.gif"></span>
+          <span class="fu-set"><img class="pai" src="../../Majiang/dist/img/m5.gif"><img class="pai" src="../../Majiang/dist/img/m6.gif"><img class="pai" src="../../Majiang/dist/img/m7.gif"></span>
+        </div>
+        <div class="he">
+          <img class="pai" src="../../Majiang/dist/img/p1.gif"><img class="pai" src="../../Majiang/dist/img/p2.gif"><img class="pai" src="../../Majiang/dist/img/p3.gif"><img class="pai" src="../../Majiang/dist/img/p4.gif"><img class="pai" src="../../Majiang/dist/img/p5.gif"><img class="pai" src="../../Majiang/dist/img/p6.gif"><img class="pai" src="../../Majiang/dist/img/p7.gif">
+          <img class="pai" src="../../Majiang/dist/img/s1.gif"><img class="pai" src="../../Majiang/dist/img/s2.gif"><img class="pai last" src="../../Majiang/dist/img/s3.gif">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="opt b">
+  <h2>B · 分隔线 + 组线</h2>
+  <div class="note">副露和牌河之间压一条横线，每组副露脚下再压一条短线。纯线条，不增加颜色。</div>
+  <div class="row">
+    <div>
+      <div class="col-label">上下家 84px</div>
+      <div class="pl narrow">
+        <div class="nm"><span>老王</span><span class="cnt">13 张</span></div>
+        <div class="fu">
+          <span class="fu-set"><img class="pai" src="../../Majiang/dist/img/z1.gif"><img class="pai" src="../../Majiang/dist/img/z1.gif"><img class="pai" src="../../Majiang/dist/img/z1.gif"></span>
+          <span class="fu-set"><img class="pai" src="../../Majiang/dist/img/m5.gif"><img class="pai" src="../../Majiang/dist/img/m6.gif"><img class="pai" src="../../Majiang/dist/img/m7.gif"></span>
+        </div>
+        <div class="he">
+          <img class="pai" src="../../Majiang/dist/img/p1.gif"><img class="pai" src="../../Majiang/dist/img/p2.gif"><img class="pai" src="../../Majiang/dist/img/p3.gif"><img class="pai" src="../../Majiang/dist/img/p4.gif">
+          <img class="pai" src="../../Majiang/dist/img/s1.gif"><img class="pai" src="../../Majiang/dist/img/s2.gif"><img class="pai" src="../../Majiang/dist/img/s3.gif"><img class="pai" src="../../Majiang/dist/img/s9.gif">
+          <img class="pai" src="../../Majiang/dist/img/m1.gif"><img class="pai last" src="../../Majiang/dist/img/m9.gif">
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="col-label">自己 190px</div>
+      <div class="pl wide">
+        <div class="nm"><span>房主阿梁</span><span class="cnt">14 张</span></div>
+        <div class="fu">
+          <span class="fu-set"><img class="pai" src="../../Majiang/dist/img/z1.gif"><img class="pai" src="../../Majiang/dist/img/z1.gif"><img class="pai" src="../../Majiang/dist/img/z1.gif"></span>
+          <span class="fu-set"><img class="pai" src="../../Majiang/dist/img/m5.gif"><img class="pai" src="../../Majiang/dist/img/m6.gif"><img class="pai" src="../../Majiang/dist/img/m7.gif"></span>
+        </div>
+        <div class="he">
+          <img class="pai" src="../../Majiang/dist/img/p1.gif"><img class="pai" src="../../Majiang/dist/img/p2.gif"><img class="pai" src="../../Majiang/dist/img/p3.gif"><img class="pai" src="../../Majiang/dist/img/p4.gif"><img class="pai" src="../../Majiang/dist/img/p5.gif"><img class="pai" src="../../Majiang/dist/img/p6.gif"><img class="pai" src="../../Majiang/dist/img/p7.gif">
+          <img class="pai" src="../../Majiang/dist/img/s1.gif"><img class="pai" src="../../Majiang/dist/img/s2.gif"><img class="pai last" src="../../Majiang/dist/img/s3.gif">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="opt c">
+  <h2>C · 动作标签</h2>
+  <div class="note">每组副露前面挂一个「碰 / 吃 / 杠」的小标签，副露牌 16px 贴紧成一块。信息最全，但牌变小了。</div>
+  <div class="row">
+    <div>
+      <div class="col-label">上下家 84px</div>
+      <div class="pl narrow c">
+        <div class="nm"><span>老王</span><span class="cnt">13 张</span></div>
+        <div class="fu">
+          <span class="fu-set"><i>碰</i><img class="pai" src="../../Majiang/dist/img/z1.gif"><img class="pai" src="../../Majiang/dist/img/z1.gif"><img class="pai" src="../../Majiang/dist/img/z1.gif"></span>
+          <span class="fu-set"><i>吃</i><img class="pai" src="../../Majiang/dist/img/m5.gif"><img class="pai" src="../../Majiang/dist/img/m6.gif"><img class="pai" src="../../Majiang/dist/img/m7.gif"></span>
+        </div>
+        <div class="he">
+          <img class="pai" src="../../Majiang/dist/img/p1.gif"><img class="pai" src="../../Majiang/dist/img/p2.gif"><img class="pai" src="../../Majiang/dist/img/p3.gif"><img class="pai" src="../../Majiang/dist/img/p4.gif">
+          <img class="pai" src="../../Majiang/dist/img/s1.gif"><img class="pai" src="../../Majiang/dist/img/s2.gif"><img class="pai" src="../../Majiang/dist/img/s3.gif"><img class="pai" src="../../Majiang/dist/img/s9.gif">
+          <img class="pai" src="../../Majiang/dist/img/m1.gif"><img class="pai last" src="../../Majiang/dist/img/m9.gif">
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="col-label">自己 190px</div>
+      <div class="pl wide c">
+        <div class="nm"><span>房主阿梁</span><span class="cnt">14 张</span></div>
+        <div class="fu">
+          <span class="fu-set"><i>碰</i><img class="pai" src="../../Majiang/dist/img/z1.gif"><img class="pai" src="../../Majiang/dist/img/z1.gif"><img class="pai" src="../../Majiang/dist/img/z1.gif"></span>
+          <span class="fu-set"><i>吃</i><img class="pai" src="../../Majiang/dist/img/m5.gif"><img class="pai" src="../../Majiang/dist/img/m6.gif"><img class="pai" src="../../Majiang/dist/img/m7.gif"></span>
+        </div>
+        <div class="he">
+          <img class="pai" src="../../Majiang/dist/img/p1.gif"><img class="pai" src="../../Majiang/dist/img/p2.gif"><img class="pai" src="../../Majiang/dist/img/p3.gif"><img class="pai" src="../../Majiang/dist/img/p4.gif"><img class="pai" src="../../Majiang/dist/img/p5.gif"><img class="pai" src="../../Majiang/dist/img/p6.gif"><img class="pai" src="../../Majiang/dist/img/p7.gif">
+          <img class="pai" src="../../Majiang/dist/img/s1.gif"><img class="pai" src="../../Majiang/dist/img/s2.gif"><img class="pai last" src="../../Majiang/dist/img/s3.gif">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
