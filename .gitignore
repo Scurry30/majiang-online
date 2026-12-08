@@ -17,3 +17,6 @@ Thumbs.db
 # 一次性调试脚本
 _tmp-*.js
 _dbg.js
+
+# E2E 截图（跑一次生成一次，不进版本库）
+dev/shots/
